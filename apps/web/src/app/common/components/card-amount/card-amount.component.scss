@@ -21,13 +21,14 @@
   margin-bottom: 0.25rem;
   font-size: 1.35rem;
   font-weight: 700;
-  color: #111827;
+  // color: #111827;
+  color: var(--color-text-primary);
 }
 
 .card-amount__secondary {
   margin-bottom: 0;
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: var(--color-text-secondary);
 }
 
 .card-amount__icon {

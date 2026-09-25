@@ -1,5 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
+import { ScrollPanelModule } from '@openng/optimus-ui/scrollpanel';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CardModule } from '@openng/optimus-ui/card';
 import { TreeNode } from '@openng/optimus-ui/api';
@@ -14,7 +15,7 @@ import { ApiCategoryService } from '../../services/api-category.service';
 import { CategoriesNodeTreeService } from '../../services/categories-node-tree.service';
 @Component({
   selector: 'app-categories',
-  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, TreeModule, TitleCasePipe, CardModule],
+  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, TreeModule, TitleCasePipe, CardModule, ScrollPanelModule],
   providers: [DialogService],
   templateUrl: './categories.component.html',
   styleUrls: ['./categories.component.scss'],

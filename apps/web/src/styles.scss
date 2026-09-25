@@ -8,6 +8,7 @@
   --text-color: #333;
   --card-background: #f3f7fc;
   --header-background: #f3f7fc;
+  --card-background-secondary: #ffffff;
   --header-background-gradient: linear-gradient(180deg, #e9edf5 0%, var(--header-background) 100%);
   --color-text-primary: #1f2937;
   --color-text-secondary: #666;
@@ -16,6 +17,7 @@
 :root.app-dark {
   --card-background: #1e1e1e;
   --header-background: #1e1e1e;
+  --card-background-secondary: #2c2c2c;
   --header-background-gradient: linear-gradient(180deg, #595a5c 0%, var(--header-background) 100%);
   --color-text-primary: #fff;
   --color-text-secondary: #ccc;
@@ -39,6 +41,8 @@ body {
 .card {
   border-color: transparent;
   box-shadow: var(--shadow-card);
+  background-color: var(--card-background-secondary);
+  color: var(--color-text-primary);
 }
 
 .p-tree-node-label {
