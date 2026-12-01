@@ -1,11 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { ApiProjectsService } from './services/api-projects.service';
-import { shareReplay, startWith, Subject, switchMap } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { CURRENCY_CODES, ICreateProject, IProjectData } from '@build-track/types';
-import { form, required, FormField } from '@angular/forms/signals';
-import { StoreProjectsService } from './services/store-projects.service';
+import { Component, inject, signal } from '@angular/core';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Router } from '@angular/router';
+import { CURRENCY_CODES, ICreateProject, IProjectData } from '@build-track/types';
+import { firstValueFrom, shareReplay, startWith, Subject, switchMap } from 'rxjs';
+import { ApiProjectsService } from './services/api-projects.service';
+import { StoreProjectsService } from './services/store-projects.service';
 
 const initialProjectForm = (): Required<ICreateProject> => ({
   name: '',
@@ -37,48 +37,30 @@ export class ProjectComponent {
   public readonly projectForm = signal<Required<ICreateProject>>(initialProjectForm());
 
   public form = form(this.projectForm, (f) => {
-    required(f.name);
-    required(f.baseCurrency);
+    required(f.name, { message: 'Field is required' });
+    required(f.baseCurrency, { message: 'Field is required' });
   });
 
-  ngOnInit(): void {
-    // Any initialization logic can go here
-    this.userProjects$.subscribe({
-      next: (projects) => {
-        console.log('User projects:', projects);
-      },
-      error: (err) => {
-        console.error('Error fetching user projects:', err);
-      },
-      complete: () => {
-        console.log('User projects fetch complete');
-      },
-    });
-  }
+  async createProject(): Promise<void> {
+    // submit() marks all fields as touched and runs the action only when the form is valid
+    await submit(this.form, async () => {
+      const newProjectData: ICreateProject = this.form().value();
 
-  createProject(): void {
-    console.log('Create project button clicked');
-    const isValid = this.form().valid();
-    if (!isValid) {
-      console.error('Form is invalid');
-      return;
-    }
-    const newProjectData: ICreateProject = this.form().value();
-
-    this.apiProjectsService.createProject(newProjectData).subscribe({
-      next: (project) => {
+      try {
+        const project = await firstValueFrom(this.apiProjectsService.createProject(newProjectData));
         console.log('Project created:', project);
         if (!project) {
           console.error('Failed to create project');
-          return;
+          return undefined;
         }
 
         this.projectForm.set(initialProjectForm());
+        this.form().reset();
         this.refreshProjects$.next();
-      },
-      error: (err) => {
+      } catch (err) {
         console.error('Error creating project:', err);
-      },
+      }
+      return undefined;
     });
   }
 
@@ -88,7 +70,8 @@ export class ProjectComponent {
     this.router.navigate(['/dashboard']);
   }
 
-  deleteProject(projectId: string): void {
+  deleteProject(event: Event, projectId: string): void {
+    event.stopPropagation()
     this.apiProjectsService.deleteProject(projectId).subscribe({
       next: () => {
         console.log('Project deleted:', projectId);

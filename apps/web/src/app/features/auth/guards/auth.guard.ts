@@ -14,7 +14,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
 
   const isProjectsRoute = state.url === '/app/projects' || state.url === '/projects';
 
-  if (!selectedProject()) {
+  if (!selectedProject() || authService.currentUser()?.id !== selectedProject()?.ownerId) {
     return isProjectsRoute ? true : router.createUrlTree(['/app/projects']);
   }
 

@@ -1,20 +1,19 @@
-import { Component, effect, inject, model, signal } from '@angular/core';
-import type { Observable } from 'rxjs';
-import { catchError, of } from 'rxjs';
-import { DashboardService, IDataDashboard } from './services/dashboard.service';
-import { CardAmountComponent } from '../../common/components/card-amount/card-amount.component';
-import { DatePickerModule } from '@openng/optimus-ui/datepicker';
-import { form, FormField } from '@angular/forms/signals';
-import { FormsModule } from '@angular/forms';
-import { ExpenseByCategoryComponent } from './components/expense-by-category/expense-by-category.component';
-import { QuickActionsComponent } from './components/quick-actions/quick-actions.component';
-import { RecentExpensesComponent } from './components/recent-expenses/recent-expenses.component';
-import { ExpenseTrendComponent } from './components/expense-trend/expense-trend.component';
-import { StoreProjectsService } from '../projects/services/store-projects.service';
-import { ApiExpensesService } from '../expenses/services/api-expenses.service';
-import { map } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Component, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { form } from '@angular/forms/signals';
+import { DatePickerModule } from '@openng/optimus-ui/datepicker';
+import type { Observable } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
+import { CardAmountComponent } from '../../common/components/card-amount/card-amount.component';
+import { ApiExpensesService } from '../expenses/services/api-expenses.service';
+import { StoreProjectsService } from '../projects/services/store-projects.service';
+import { ExpenseByCategoryComponent } from './components/expense-by-category/expense-by-category.component';
+import { ExpenseTrendComponent } from './components/expense-trend/expense-trend.component';
+import { QuickActionsComponent } from './components/quick-actions/quick-actions.component';
+import { RecentExpensesComponent } from './components/recent-expenses/recent-expenses.component';
+import { DashboardService, IDataDashboard } from './services/dashboard.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -63,17 +62,6 @@ export class DashboardComponent {
     effect(() => {
       console.log(this.rangeDatesModel());
     });
-  }
-
-  ngOnInit(): void {
-    const selectedProject = this.storeProject.getSelectedProject();
-    console.log('Selected project:', selectedProject);
-    this.apiExpenses
-      .getExpenses({ projectId: selectedProject?.id ?? '' })
-      .pipe(map((expenses) => this.dashboardService.getDashboardData(expenses)))
-      .subscribe((dashboardData) => {
-        console.log(dashboardData);
-      });
   }
 
   private toDate(value: Date | string | null | undefined): Date {

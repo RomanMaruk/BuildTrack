@@ -1,13 +1,9 @@
 @if (sidebarState.mobileOpen()) {
-  <button type="button" class="sidebar-backdrop d-lg-none" aria-label="Закрити меню" (click)="close()"></button>
+<button type="button" class="sidebar-backdrop d-lg-none" aria-label="Закрити меню" (click)="close()"></button>
 }
 
-<aside
-  class="sidebar shadow"
-  [class.sidebar--open]="sidebarState.mobileOpen()"
-  [class.sidebar--collapsed]="sidebarState.collapsed()"
-  aria-label="Основна навігація"
->
+<aside class="sidebar shadow" [class.sidebar--open]="sidebarState.mobileOpen()"
+  [class.sidebar--collapsed]="sidebarState.collapsed()" aria-label="Основна навігація">
   <div class="sidebar__brand">
     <a routerLink="/app" class="sidebar__brand-link" (click)="close()">
       <span class="sidebar__brand-mark" aria-hidden="true">&#8962;</span>
@@ -19,14 +15,8 @@
   </div>
 
   <nav class="sidebar__nav">
-    <a
-      routerLink="/app/dashboard"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      class="sidebar__link"
-      title="Дашборд"
-      (click)="close()"
-    >
+    <a routerLink="/app/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar__link" title="Дашборд" (click)="close()">
       <span class="sidebar__icon" aria-hidden="true">&#8962;</span>
       <span class="sidebar__label">Дашборд</span>
     </a>
@@ -38,13 +28,8 @@
       <span class="sidebar__icon" aria-hidden="true">&#9638;</span>
       <span class="sidebar__label">Категорії</span>
     </a>
-    <a
-      routerLink="/app/exchange-rates"
-      routerLinkActive="active"
-      class="sidebar__link"
-      title="Курси валют"
-      (click)="close()"
-    >
+    <a routerLink="/app/exchange-rates" routerLinkActive="active" class="sidebar__link" title="Курси валют"
+      (click)="close()">
       <span class="sidebar__icon" aria-hidden="true">&#9733;</span>
       <span class="sidebar__label">Курси валют</span>
     </a>
@@ -52,13 +37,8 @@
       <span class="sidebar__icon" aria-hidden="true">&#9636;</span>
       <span class="sidebar__label">Звіти</span>
     </a>
-    <a
-      routerLink="/app/import-export"
-      routerLinkActive="active"
-      class="sidebar__link"
-      title="Імпорт / Експорт"
-      (click)="close()"
-    >
+    <a routerLink="/app/import-export" routerLinkActive="active" class="sidebar__link" title="Імпорт / Експорт"
+      (click)="close()">
       <span class="sidebar__icon" aria-hidden="true">&#8644;</span>
       <span class="sidebar__label">Імпорт / Експорт</span>
     </a>
@@ -72,12 +52,12 @@
     </a> -->
   </nav>
 
-  <div class="sidebar__profile">
+  <button class="btn sidebar__profile" role="button" (click)="logout()">
     <span class="sidebar__avatar" aria-hidden="true">&#9679;</span>
     <span class="sidebar__user">
       <strong>Роман Марчук</strong>
       <small>Вийти</small>
     </span>
     <button type="button" pButton class="sidebar__logout" aria-label="Вийти">&#10132;</button>
-  </div>
+  </button>
 </aside>
