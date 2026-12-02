@@ -11,6 +11,7 @@ describe('CategoriesTreeSelectComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(CategoriesTreeSelectComponent);
+    fixture.componentRef.setInput('options', []);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
