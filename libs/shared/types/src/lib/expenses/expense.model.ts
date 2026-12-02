@@ -13,7 +13,7 @@ export interface ICreateExpense {
   currency: CurrencyCode;
   amount: number;
   rate: number;
-  comment: string
+  comment: string;
 }
 
 export interface IExpenseData extends ICreateExpense {
@@ -24,4 +24,3 @@ export interface IExpenseData extends ICreateExpense {
   createdAt: Date;
   updatedAt: Date;
 }
-

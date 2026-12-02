@@ -12,16 +12,14 @@ import { AuthService } from '../../features/auth/services/auth.service';
   styleUrl: './sidebar.component.scss',
 })
 export class SidebarComponent implements OnInit {
-
-
   readonly sidebarState = inject(SidebarStateService);
   readonly authServices = inject(AuthService);
-  readonly route = inject(Router)
+  readonly route = inject(Router);
 
-  readonly currentUser = this.authServices.currentUser
+  readonly currentUser = this.authServices.currentUser;
 
   ngOnInit(): void {
-    console.log(this.currentUser())
+    console.log(this.currentUser());
   }
 
   close(): void {
@@ -29,7 +27,7 @@ export class SidebarComponent implements OnInit {
   }
 
   logout() {
-    this.authServices.logout()
-    this.route.navigate(['/login'])
+    this.authServices.logout();
+    this.route.navigate(['/login']);
   }
 }

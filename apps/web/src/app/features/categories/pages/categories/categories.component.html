@@ -1,7 +1,12 @@
-<div class="header d-flex justify-content-between align-items-center mb-4 position-relative">
+<div
+  class="header d-flex justify-content-between align-items-center mb-4 position-relative"
+>
   <div class="header-title d-flex align-items-center gap-2">
     <h3 class="m-0">Categories</h3>
-    <button class="btn btn-secondary-outline p-1 btn-small text-primary" (click)="trigger()">
+    <button
+      class="btn btn-secondary-outline p-1 btn-small text-primary"
+      (click)="trigger()"
+    >
       <span aria-hidden="true">⟳</span>
     </button>
   </div>
@@ -10,14 +15,18 @@
     <span>Add Category</span>
   </button>
   @if (categoriesTreeByResource.isLoading()) {
-  <h1 class="loading position-absolute top-50 start-50 translate-middle">Loading...</h1>
+    <h1 class="loading position-absolute top-50 start-50 translate-middle">
+      Loading...
+    </h1>
   }
 </div>
 
 @if (categoriesTreeByResource.error()) {
-<div class="error text-danger alert alert-danger position-absolute bottom-0 end-0">
-  <h5 class="error">Error loading categories</h5>
-</div>
+  <div
+    class="error text-danger alert alert-danger position-absolute bottom-0 end-0"
+  >
+    <h5 class="error">Error loading categories</h5>
+  </div>
 }
 
 <div class="card p-2">
@@ -25,19 +34,39 @@
     <p-button icon="pi pi-plus" label="Expand all" (click)="expandAll()" />
     <p-button icon="pi pi-minus" label="Collapse all" (click)="collapseAll()" />
   </div>
-  <input pInputText type="text" class="mb-3" placeholder="Search categories..." />
+  <input
+    pInputText
+    type="text"
+    class="mb-3"
+    placeholder="Search categories..."
+  />
   <p-scrollpanel style="height: calc(100vh - 340px)">
     <p-tree [value]="categoriesTree()" class="categories-tree">
       <ng-template let-node pTemplate="default">
-        <div class="category-row d-flex align-items-center justify-content-between gap-2 w-100">
-          <span class="category-name">{{ node.label | titlecase}}</span>
+        <div
+          class="category-row d-flex align-items-center justify-content-between gap-2 w-100"
+        >
+          <span class="category-name">{{ node.label | titlecase }}</span>
 
           <span class="category-actions d-flex gap-1">
-            <p-button icon="pi pi-pencil" [text]="true" [rounded]="true" size="small" ariaLabel="Edit"
-              (onClick)="$event.stopPropagation(); editButton(node)" />
+            <p-button
+              icon="pi pi-pencil"
+              [text]="true"
+              [rounded]="true"
+              size="small"
+              ariaLabel="Edit"
+              (onClick)="$event.stopPropagation(); editButton(node)"
+            />
 
-            <p-button icon="pi pi-trash" [text]="true" [rounded]="true" size="small" severity="danger"
-              ariaLabel="Delete" (onClick)="$event.stopPropagation(); deleteButton(node.key)" />
+            <p-button
+              icon="pi pi-trash"
+              [text]="true"
+              [rounded]="true"
+              size="small"
+              severity="danger"
+              ariaLabel="Delete"
+              (onClick)="$event.stopPropagation(); deleteButton(node.key)"
+            />
           </span>
         </div>
       </ng-template>

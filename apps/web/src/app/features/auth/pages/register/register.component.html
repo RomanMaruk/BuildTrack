@@ -23,7 +23,10 @@
             [formField]="registerForm.firstName"
           />
 
-          @if (registerForm.firstName().touched() && registerForm.firstName().invalid()) {
+          @if (
+            registerForm.firstName().touched() &&
+            registerForm.firstName().invalid()
+          ) {
             <div class="register__error">
               @for (error of registerForm.firstName().errors(); track error) {
                 <span>{{ error.message }}</span>
@@ -48,7 +51,10 @@
             [formField]="registerForm.lastName"
           />
 
-          @if (registerForm.lastName().touched() && registerForm.lastName().invalid()) {
+          @if (
+            registerForm.lastName().touched() &&
+            registerForm.lastName().invalid()
+          ) {
             <div class="register__error">
               @for (error of registerForm.lastName().errors(); track error) {
                 <span>{{ error.message }}</span>
@@ -96,7 +102,9 @@
         [formField]="registerForm.address"
       />
 
-      @if (registerForm.address().touched() && registerForm.address().invalid()) {
+      @if (
+        registerForm.address().touched() && registerForm.address().invalid()
+      ) {
         <div class="register__error">
           @for (error of registerForm.address().errors(); track error) {
             <span>{{ error.message }}</span>
@@ -119,7 +127,9 @@
         [formField]="registerForm.password"
       />
 
-      @if (registerForm.password().touched() && registerForm.password().invalid()) {
+      @if (
+        registerForm.password().touched() && registerForm.password().invalid()
+      ) {
         <div class="register__error">
           @for (error of registerForm.password().errors(); track error) {
             <span>{{ error.message }}</span>
@@ -130,7 +140,9 @@
 
     <!-- Confirm password -->
     <div class="register__field">
-      <label for="confirmPassword" class="register__label"> Підтвердження пароля </label>
+      <label for="confirmPassword" class="register__label">
+        Підтвердження пароля
+      </label>
 
       <input
         id="confirmPassword"
@@ -142,7 +154,10 @@
         [formField]="registerForm.confirmPassword"
       />
 
-      @if (registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()) {
+      @if (
+        registerForm.confirmPassword().touched() &&
+        registerForm.confirmPassword().invalid()
+      ) {
         <div class="register__error">
           @for (error of registerForm.confirmPassword().errors(); track error) {
             <span>{{ error.message }}</span>
@@ -153,7 +168,11 @@
 
     <!-- Terms -->
     <div class="register__terms">
-      <input id="acceptTerms" type="checkbox" [formField]="registerForm.acceptTerms" />
+      <input
+        id="acceptTerms"
+        type="checkbox"
+        [formField]="registerForm.acceptTerms"
+      />
 
       <label for="acceptTerms">
         Я погоджуюсь з
@@ -163,7 +182,10 @@
       </label>
     </div>
 
-    @if (registerForm.acceptTerms().touched() && registerForm.acceptTerms().invalid()) {
+    @if (
+      registerForm.acceptTerms().touched() &&
+      registerForm.acceptTerms().invalid()
+    ) {
       <div class="register__error">
         @for (error of registerForm.acceptTerms().errors(); track error) {
           <span>{{ error.message }}</span>

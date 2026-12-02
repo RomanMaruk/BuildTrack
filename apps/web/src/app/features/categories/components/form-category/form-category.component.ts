@@ -52,7 +52,7 @@ export class FormCategoryComponent {
         next: () => {
           this.value = null;
           this.categoryNodeTree.categoriesTreeByResource.reload();
-          this.dialogRef.close(true)
+          this.dialogRef.close(true);
         },
         error: (err) => console.error('Failed to update category', err),
       });

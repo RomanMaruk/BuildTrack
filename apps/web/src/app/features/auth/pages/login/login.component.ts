@@ -54,7 +54,7 @@ export class LoginComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-  ) { }
+  ) {}
 
   async onSubmit(): Promise<void> {
     const success = await submit(this.loginForm, async () => {

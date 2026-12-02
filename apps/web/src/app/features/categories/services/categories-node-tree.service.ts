@@ -13,19 +13,14 @@ export class CategoriesNodeTreeService {
     return this.categoriesToTreeNodes(categories) || [];
   });
 
-  categoriesToTreeNodes(
-    categories: ICategoryTree[] = [],
-  ): TreeNode<ICategoryTree>[] {
+  categoriesToTreeNodes(categories: ICategoryTree[] = []): TreeNode<ICategoryTree>[] {
     return categories.map((category) => ({
       key: category.id,
       label: category.name,
       data: category,
-      children: category.children.length
-        ? this.categoriesToTreeNodes(category.children)
-        : [],
+      children: category.children.length ? this.categoriesToTreeNodes(category.children) : [],
       expanded: false,
       styleClass: 'category-node position-relative',
     }));
   }
 }
-

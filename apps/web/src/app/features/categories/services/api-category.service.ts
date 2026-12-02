@@ -17,9 +17,7 @@ export class ApiCategoryService {
 
   public getCategoryTreeByResource() {
     const resouce = resource({
-      loader: async () => await firstValueFrom(
-        this.http.get<ICategoryTree[]>(`${this.categoriesEndpoint}/tree`),
-      )
+      loader: async () => await firstValueFrom(this.http.get<ICategoryTree[]>(`${this.categoriesEndpoint}/tree`)),
     });
     return resouce;
   }

@@ -6,5 +6,7 @@
   "trailingComma": "all",
   "semi": true,
   "bracketSpacing": true,
-  "arrowParens": "always"
+  "arrowParens": "always",
+  "endOfLine": "auto",
+  "overrides": [{ "files": "*.html", "options": { "printWidth": 80 } }]
 }

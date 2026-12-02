@@ -12,19 +12,19 @@ import { FormsModule } from '@angular/forms';
   imports: [TreeSelectModule, Button, FormsModule],
   templateUrl: './categories-tree-select.component.html',
   styleUrl: './categories-tree-select.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoriesTreeSelectComponent implements FormValueControl<string | null> {
-  readonly value = model<string | null>(null)
-  readonly options = input.required<TreeNode<ICategoryTree>[]>()
+  readonly value = model<string | null>(null);
+  readonly options = input.required<TreeNode<ICategoryTree>[]>();
 
-  protected readonly node = computed(() => findNodeByKey<ICategoryTree>(this.options(), this.value()))
+  protected readonly node = computed(() => findNodeByKey<ICategoryTree>(this.options(), this.value()));
 
   filterText = signal('');
   newCategoryName = computed(() => this.filterText().trim());
 
   createNewCategory(name: string) {
-    console.log("NAME ", name)
+    console.log('NAME ', name);
     // if (typeof name === 'string' && name.trim() !== '') {
     //   const newCategory: ICategoryPost = { name: name.trim() };
     //   this.categoryApi.createCategory(newCategory).subscribe({

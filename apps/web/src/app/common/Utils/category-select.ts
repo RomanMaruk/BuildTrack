@@ -1,12 +1,7 @@
-import { TreeNode } from "@openng/optimus-ui/api";
+import { TreeNode } from '@openng/optimus-ui/api';
 
-export function findNodeByKey<T>(
-  nodes: TreeNode<T>[],
-  key: string | null,
-): TreeNode<T> | null {
+export function findNodeByKey<T>(nodes: TreeNode<T>[], key: string | null): TreeNode<T> | null {
   if (!key) return null;
-
-  console.log('KEY!!!!!!!', key)
 
   for (const node of nodes) {
     if (node.key === key) return node;

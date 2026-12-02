@@ -11,11 +11,20 @@ import { ExpensesFormComponent } from '../../components/expenses-form/expenses-f
 
 @Component({
   selector: 'app-expenses',
-  imports: [ButtonModule, InputTextModule, InputGroupModule, InputGroupAddonModule, SelectModule, TreeSelectModule, DatePickerModule, ExpensesFormComponent],
+  imports: [
+    ButtonModule,
+    InputTextModule,
+    InputGroupModule,
+    InputGroupAddonModule,
+    SelectModule,
+    TreeSelectModule,
+    DatePickerModule,
+    ExpensesFormComponent,
+  ],
   templateUrl: './expenses.component.html',
   styleUrl: './expenses.component.scss',
 })
 export class ExpensesComponent {
-  private categoriesTreeNodes = inject(CategoriesNodeTreeService)
+  private categoriesTreeNodes = inject(CategoriesNodeTreeService);
   public categories = this.categoriesTreeNodes.categoriesTree;
 }

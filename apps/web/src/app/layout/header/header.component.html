@@ -15,7 +15,9 @@
     pButton
     class="app-header__icon-btn app-header__collapse-btn d-none d-lg-inline-flex"
     [attr.aria-pressed]="sidebarState.collapsed()"
-    [attr.aria-label]="sidebarState.collapsed() ? 'Розгорнути меню' : 'Згорнути меню'"
+    [attr.aria-label]="
+      sidebarState.collapsed() ? 'Розгорнути меню' : 'Згорнути меню'
+    "
     (click)="toggleSidebarCollapsed()"
   >
     <span aria-hidden="true">&#9776;</span>
@@ -23,7 +25,11 @@
 
   <span class="app-header__title">
     <a routerLink="/app">
-      <img src="assets/Logo.png" alt="BuildTrack Logo" class="app-header__logo" />
+      <img
+        src="assets/Logo.png"
+        alt="BuildTrack Logo"
+        class="app-header__logo"
+      />
     </a>
   </span>
 
@@ -36,7 +42,9 @@
     <button
       type="button"
       class="app-header__icon-btn"
-      [attr.aria-label]="themeService.isDark() ? 'Увімкнути світлу тему' : 'Увімкнути темну тему'"
+      [attr.aria-label]="
+        themeService.isDark() ? 'Увімкнути світлу тему' : 'Увімкнути темну тему'
+      "
       [attr.aria-pressed]="themeService.isDark()"
       (click)="toggleTheme()"
     >

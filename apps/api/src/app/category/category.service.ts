@@ -11,7 +11,7 @@ type CategoryTreeNode = Category & {
 
 @Injectable()
 export class CategoryService {
-  constructor(@InjectRepository(Category) private readonly categoryRepository: Repository<Category>) { }
+  constructor(@InjectRepository(Category) private readonly categoryRepository: Repository<Category>) {}
 
   private async assertOwnedParent(parentId: string, ownerId: string) {
     const parent = await this.categoryRepository.findOne({ where: { id: parentId } });

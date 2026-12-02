@@ -15,10 +15,7 @@
       "skipFiles": ["<node_internals>/**"],
       "sourceMaps": true,
       "autoAttachChildProcesses": true,
-      "outFiles": [
-        "${workspaceFolder}/dist/apps/api/**/*.js",
-        "!**/node_modules/**"
-      ]
+      "outFiles": ["${workspaceFolder}/dist/apps/api/**/*.js", "!**/node_modules/**"]
     },
     {
       "type": "pwa-chrome",

@@ -1,8 +1,12 @@
 @let dashboardData = dashboardData$ | async;
 
 @if (dashboardData?.error) {
-  <div class="alert alert-danger position-fixed bottom-0 start-50 translate-middle-x">
-    <p class="text-danger">Error fetching dashboard data: {{ dashboardData.error.message }}</p>
+  <div
+    class="alert alert-danger position-fixed bottom-0 start-50 translate-middle-x"
+  >
+    <p class="text-danger">
+      Error fetching dashboard data: {{ dashboardData.error.message }}
+    </p>
   </div>
 }
 

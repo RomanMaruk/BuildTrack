@@ -71,7 +71,7 @@ export class ProjectComponent {
   }
 
   deleteProject(event: Event, projectId: string): void {
-    event.stopPropagation()
+    event.stopPropagation();
     this.apiProjectsService.deleteProject(projectId).subscribe({
       next: () => {
         console.log('Project deleted:', projectId);

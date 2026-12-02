@@ -15,18 +15,24 @@ import { ApiCategoryService } from '../../services/api-category.service';
 import { CategoriesNodeTreeService } from '../../services/categories-node-tree.service';
 @Component({
   selector: 'app-categories',
-  imports: [ReactiveFormsModule, DialogModule, ButtonModule, InputTextModule, TreeModule, TitleCasePipe, CardModule, ScrollPanelModule],
+  imports: [
+    ReactiveFormsModule,
+    DialogModule,
+    ButtonModule,
+    InputTextModule,
+    TreeModule,
+    TitleCasePipe,
+    CardModule,
+    ScrollPanelModule,
+  ],
   providers: [DialogService],
   templateUrl: './categories.component.html',
   styleUrls: ['./categories.component.scss'],
 })
 export class CategoriesComponent {
-
   private categoryService = inject(ApiCategoryService);
   private categoryTreeNodes = inject(CategoriesNodeTreeService);
   private dialog = inject(DialogService);
-
-
 
   public categoriesTreeByResource = this.categoryTreeNodes.categoriesTreeByResource;
   public categoriesTree = this.categoryTreeNodes.categoriesTree;
@@ -43,7 +49,6 @@ export class CategoriesComponent {
       height: '600px',
     });
   }
-
 
   expandAll() {
     this.categoryTreeNodes.categoriesTree.update((nodes) => nodes.map((node) => this.expandRecursive(node, true)));
@@ -87,7 +92,4 @@ export class CategoriesComponent {
       });
     }
   }
-
 }
-
-

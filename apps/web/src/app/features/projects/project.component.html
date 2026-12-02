@@ -1,60 +1,79 @@
 @if (userProjects$ | async; as userProjects) {
-<fieldset class="">
-  <div class="row mb-1 col-md-6">
-    <label class="form-label" for="projectName">Project Name</label>
-    <input id="projectName" type="text" [formField]="form.name" />
-    @if (form.name().touched() && form.name().invalid()) {
-    <div class="text-danger small">
-      @for (error of form.name().errors(); track error) {
-      <span>{{ error.message }}</span>
+  <fieldset class="">
+    <div class="row mb-1 col-md-6">
+      <label class="form-label" for="projectName">Project Name</label>
+      <input id="projectName" type="text" [formField]="form.name" />
+      @if (form.name().touched() && form.name().invalid()) {
+        <div class="text-danger small">
+          @for (error of form.name().errors(); track error) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
       }
     </div>
-    }
-  </div>
 
-  <div class="row mb-3 col-md-6">
-    <label class="form-label" for="projectBaseCurrency">Base Currency</label>
-    <select id="projectBaseCurrency" [formField]="form.baseCurrency">
-      @for (currency of currencies; track currency) {
-      <option [value]="currency">{{ currency }}</option>
-      }
-    </select>
-    @if (form.baseCurrency().touched() && form.baseCurrency().invalid()) {
-    <div class="text-danger small">
-      @for (error of form.baseCurrency().errors(); track error) {
-      <span>{{ error.message }}</span>
+    <div class="row mb-3 col-md-6">
+      <label class="form-label" for="projectBaseCurrency">Base Currency</label>
+      <select id="projectBaseCurrency" [formField]="form.baseCurrency">
+        @for (currency of currencies; track currency) {
+          <option [value]="currency">{{ currency }}</option>
+        }
+      </select>
+      @if (form.baseCurrency().touched() && form.baseCurrency().invalid()) {
+        <div class="text-danger small">
+          @for (error of form.baseCurrency().errors(); track error) {
+            <span>{{ error.message }}</span>
+          }
+        </div>
       }
     </div>
-    }
-  </div>
 
-  <div class="row mb-3 col-md-6">
-    <label class="form-label" for="projectAddress">Address</label>
-    <input id="projectAddress" type="text" [formField]="form.address" />
-  </div>
-</fieldset>
+    <div class="row mb-3 col-md-6">
+      <label class="form-label" for="projectAddress">Address</label>
+      <input id="projectAddress" type="text" [formField]="form.address" />
+    </div>
+  </fieldset>
 
-<button type="button" class="btn btn-primary mb-3" [disabled]="form().submitting()" (click)="createProject()">
-  Add Project
-</button>
+  <button
+    type="button"
+    class="btn btn-primary mb-3"
+    [disabled]="form().submitting()"
+    (click)="createProject()"
+  >
+    Add Project
+  </button>
 
-@for (project of userProjects; track project.id) {
-<div class="card mb-3" role="button" tabindex="0" (click)="selectProject(project)"
-  (keydown.enter)="$event.target === $event.currentTarget && selectProject(project)"
-  (keydown.space)="$event.target === $event.currentTarget && selectProject(project); $event.preventDefault()">
-  <div class="card-body">
-    <h5 class="card-title">{{ project.name }}</h5>
-    <p class="card-text">{{ project.address }}</p>
-    <button type="button" class="btn btn-danger btn-sm float-end" (click)="deleteProject($event, project.id)">
-      Delete Project
-    </button>
-  </div>
-</div>
-} @empty {
-<p>No projects found.</p>
+  @for (project of userProjects; track project.id) {
+    <div
+      class="card mb-3"
+      role="button"
+      tabindex="0"
+      (click)="selectProject(project)"
+      (keydown.enter)="
+        $event.target === $event.currentTarget && selectProject(project)
+      "
+      (keydown.space)="
+        $event.target === $event.currentTarget && selectProject(project);
+        $event.preventDefault()
+      "
+    >
+      <div class="card-body">
+        <h5 class="card-title">{{ project.name }}</h5>
+        <p class="card-text">{{ project.address }}</p>
+        <button
+          type="button"
+          class="btn btn-danger btn-sm float-end"
+          (click)="deleteProject($event, project.id)"
+        >
+          Delete Project
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <p>No projects found.</p>
 
-<p>Please add some projects to get started.</p>
-}
+    <p>Please add some projects to get started.</p>
+  }
 } @else {
-<p>Projects is loading...</p>
+  <p>Projects is loading...</p>
 }
