@@ -23,7 +23,7 @@ export class CategoriesNodeTreeService {
       children: category.children.length
         ? this.categoriesToTreeNodes(category.children)
         : [],
-      expanded: true,
+      expanded: false,
       styleClass: 'category-node position-relative',
     }));
   }

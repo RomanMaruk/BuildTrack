@@ -1,0 +1,17 @@
+.receipt-preview {
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+
+  @media (min-width: 576px) {
+    width: 100px;
+    height: 80px;
+  }
+}
+
+.upload {
+  min-height: 80px;
+  border: 1px dashed var(--bs-primary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}

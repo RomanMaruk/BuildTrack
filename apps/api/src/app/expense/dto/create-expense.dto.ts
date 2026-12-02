@@ -1,4 +1,4 @@
-import { IsUUID, IsNotEmpty, IsOptional, IsEnum, IsNumber, Min, IsISO8601, IsString, MaxLength } from 'class-validator';
+import { IsUUID, IsNotEmpty, IsOptional, IsEnum, IsNumber, Min, IsISO8601, IsString, MaxLength, Max } from 'class-validator';
 import { CurrencyCode, ExpenseUnit } from '@build-track/types';
 
 export class CreateExpenseDto {
@@ -44,4 +44,8 @@ export class CreateExpenseDto {
   @IsNumber()
   @Min(0)
   exchangeRate?: number;
+
+  // @IsOptional()
+  // @Max(1500)
+  // comment?: string;
 }

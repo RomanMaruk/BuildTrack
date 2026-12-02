@@ -5,7 +5,7 @@
     Add Expense</button>
 </div>
 
-<div class="card">
+<div class="card p-3">
   <p-input-group class="mb-2">
     <p-inputgroup-addon>
       <i class="pi pi-search"></i>
@@ -13,7 +13,7 @@
     <input pInputText type="text" placeholder="Search expenses">
   </p-input-group>
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex justify-content-between align-items-center gap-2">
     <p-input-group>
       <p-inputgroup-addon>
         <i class="pi pi-building-columns"></i>
@@ -30,4 +30,8 @@
         placeholder="Select a Date Range"></p-datepicker>
     </p-input-group>
   </div>
+</div>
+
+<div class="card">
+  <app-expenses-form />
 </div>

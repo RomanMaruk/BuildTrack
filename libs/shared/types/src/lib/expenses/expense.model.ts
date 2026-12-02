@@ -1,15 +1,19 @@
+import { CurrencyCode } from '../enums/currency-code.enum';
 import { ExpenseUnit } from '../enums/expense-unit.enum';
 
 export interface ICreateExpense {
   categoryId: string;
-  supplierId?: string;
-  date: Date;
-  currency: string;
+  supplierId: string;
+  name: string;
+  description: string;
+  date: Date | string;
   quantity: number;
   unit: ExpenseUnit;
+  unitPrice: number;
+  currency: CurrencyCode;
   amount: number;
-  rate?: number;
-  description?: string;
+  rate: number;
+  comment: string
 }
 
 export interface IExpenseData extends ICreateExpense {
@@ -20,3 +24,4 @@ export interface IExpenseData extends ICreateExpense {
   createdAt: Date;
   updatedAt: Date;
 }
+

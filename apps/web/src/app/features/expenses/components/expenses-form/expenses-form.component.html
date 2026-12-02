@@ -1,0 +1,124 @@
+<h3 class="title modal-title mb-3">Add Expense</h3>
+
+<form class="form">
+  <div class="row g-3">
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="date">Date <span class="text-danger">*</span></label>
+      <p-input-group>
+        <p-datepicker inputId="date" dateFormat="dd.mm.yy" [formField]="$any(formExpense.date)" [showIcon]="true"
+          class="w-100" styleClass="w-100" />
+      </p-input-group>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="name">Name <span class="text-danger">*</span></label>
+      <p-input-group>
+        <input pInputText id="name" type="text" [formField]="formExpense.name" />
+      </p-input-group>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label required" for="category">Category <span class="text-danger">*</span></label>
+      <app-categories-tree-select [options]="categories()" [formField]="formExpense.categoryId" />
+
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="subcategory">Subcategory <span class="text-danger">*</span></label>
+      <p-input-group>
+        <!-- <input pInputText id="subcategory" type="text" /> -->
+        <button class="btn btn-primary">+ Add Category</button>
+      </p-input-group>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label" for="description">Description</label>
+      <p-input-group>
+        <textarea pInputText id="description" rows="3" [formField]="formExpense.description"></textarea>
+      </p-input-group>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label" for="supplier">Store / Supplier</label>
+      <p-input-group>
+        <p-inputgroup-addon><i class="pi pi-shop"></i></p-inputgroup-addon>
+        <input pInputText id="supplier" type="text" [formField]="formExpense.supplierId" />
+      </p-input-group>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="quantity">Quantity</label>
+      <p-input-group>
+        <input pInputText id="quantity" type="number" [formField]="formExpense.quantity" />
+      </p-input-group>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="unit">Unit</label>
+      <p-input-group>
+        <p-select inputId="unit" [options]="units" placeholder="Currency" class="w-100" styleClass="w-100"
+          [formField]="$any(formExpense.unit)" />
+      </p-input-group>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="price">Price per unit</label>
+      <p-input-group>
+        <input pInputText id="price" type="number" [formField]="formExpense.unitPrice" />
+
+      </p-input-group>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="currency">Currency <span class="text-danger">*</span></label>
+      <p-input-group>
+        <p-select inputId="currency" [options]="currencies" placeholder="Currency" class="w-100" styleClass="w-100"
+          [formField]="$any(formExpense.currency)" />
+      </p-input-group>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="rate">Rate to USD</label>
+      <p-input-group>
+        <input pInputText id="rate" type="number" [formField]="formExpense.rate" />
+        <p-inputgroup-addon class="text-success">Automatic</p-inputgroup-addon>
+      </p-input-group>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="total">Total</label>
+      <p-input-group>
+        <input pInputText id="total" [value]="total()" readonly />
+        <p-inputgroup-addon>{{ totalUsd() }} $</p-inputgroup-addon>
+      </p-input-group>
+    </div>
+
+    <!-- <div class="col-12">
+      <label class="form-label" for="comment">Comment</label>
+      <p-input-group>
+        <input pInputText id="comment" type="text" [formField]= />
+      </p-input-group>
+    </div> -->
+
+    <div class="col-12">
+      <span class="form-label d-block">Receipt photo</span>
+      <div class="d-flex flex-column flex-sm-row gap-3 align-items-stretch">
+        @if (receiptPreview()) {
+        <img class="receipt-preview rounded" [src]="receiptPreview()" alt="Receipt" />
+        }
+        <label class="upload flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center p-3"
+          for="receipt">
+          <span class="upload__link text-primary"><i class="pi pi-upload me-2"></i>Upload</span>
+          <small class="text-muted">JPG, PNG, PDF (up to 10MB)</small>
+          <input id="receipt" class="d-none" type="file" accept=".jpg,.jpeg,.png,.pdf"
+            (change)="onReceiptSelected($event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 mt-4">
+    <button type="button" class="btn btn-outline-secondary">Cancel</button>
+    <button type="submit" class="btn btn-primary" (click)="save()">Save</button>
+  </div>
+</form>

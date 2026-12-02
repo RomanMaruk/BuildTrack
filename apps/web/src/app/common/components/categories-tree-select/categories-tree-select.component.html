@@ -1,0 +1,17 @@
+<p-treeselect class="flex-grow-1" name="category" [ngModel]="node()" (ngModelChange)="value.set($event?.key ?? null)"
+  [options]="options()" selectionMode="single" [showClear]="true" placeholder="Choose Category"
+  containerStyleClass="w-100" [filter]="true" [resetFilterOnHide]="true" (input)="onFilterInput($event)"
+  (onHide)="filterText.set('')">
+
+  <ng-template #empty>
+    <div class="p-2 h-50">
+      @if (newCategoryName(); as name) {
+      <p-button icon="pi pi-plus" [label]="'Створити «' + name + '»'" [text]="true" size="small" styleClass="w-100"
+        (onClick)="createNewCategory(name)"></p-button>
+      } @else {
+      <span>Нічого не знайдено</span>
+      }
+    </div>
+  </ng-template>
+
+</p-treeselect>
