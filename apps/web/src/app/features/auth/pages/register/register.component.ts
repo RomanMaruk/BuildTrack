@@ -27,7 +27,6 @@ export class RegisterComponent {
   private readonly authService: AuthService = inject(AuthService);
   private readonly router = inject(Router);
 
-  // readonly registerModel = signal<RegisterModel>({
   readonly registerModel = signal<RegisterModel>({
     firstName: '',
     lastName: '',
@@ -39,10 +38,9 @@ export class RegisterComponent {
   });
 
   readonly registerForm = form(this.registerModel, (schema) => {
-    (this.registerModel,
-      required(schema.firstName, {
-        message: "Введіть ім'я",
-      }));
+    required(schema.firstName, {
+      message: "Введіть ім'я",
+    });
 
     required(schema.lastName, {
       message: 'Введіть прізвище',

@@ -11,6 +11,13 @@ describe('HeaderComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderComponent);
+    fixture.componentRef.setInput('user', {
+      firstName: 'Test',
+      lastName: 'User',
+      address: '',
+      email: 'test@example.com',
+      password: '',
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

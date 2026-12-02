@@ -27,7 +27,7 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: HttpErrorResponse) => {
       console.error(`HTTP Error: ${error.status} ${error.statusText}`, error);
       if (error.status === 401) {
-        route.navigate(['/auth/login']);
+        route.navigate(['/login']);
         authService.logout();
       }
 

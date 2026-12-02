@@ -7,10 +7,11 @@ import { SelectModule } from '@openng/optimus-ui/select';
 import { TreeSelectModule } from '@openng/optimus-ui/treeselect';
 import { CategoriesNodeTreeService } from '../../../categories/services/categories-node-tree.service';
 import { DatePickerModule } from '@openng/optimus-ui/datepicker';
+import { ExpensesFormComponent } from '../../components/expenses-form/expenses-form.component';
 
 @Component({
   selector: 'app-expenses',
-  imports: [ButtonModule, InputTextModule, InputGroupModule, InputGroupAddonModule, SelectModule, TreeSelectModule, DatePickerModule],
+  imports: [ButtonModule, InputTextModule, InputGroupModule, InputGroupAddonModule, SelectModule, TreeSelectModule, DatePickerModule, ExpensesFormComponent],
   templateUrl: './expenses.component.html',
   styleUrl: './expenses.component.scss',
 })

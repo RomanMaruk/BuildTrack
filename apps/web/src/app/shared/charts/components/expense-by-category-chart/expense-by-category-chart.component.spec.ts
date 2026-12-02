@@ -11,6 +11,7 @@ describe('ExpenseByCategoryChartComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ExpenseByCategoryChartComponent);
+    fixture.componentRef.setInput('dataChart', []);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

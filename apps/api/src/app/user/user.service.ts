@@ -9,7 +9,7 @@ import { User } from './entities/user.entity';
 
 @Injectable()
 export class UserService {
-  constructor(@InjectRepository(User) private readonly userRepository: Repository<User>) {}
+  constructor(@InjectRepository(User) private readonly userRepository: Repository<User>) { }
 
   async create(createUserDto: CreateUserDto): Promise<IUserData> {
     const existingUser = await this.findByEmail(createUserDto.email);
@@ -49,7 +49,7 @@ export class UserService {
   async findByProperty(body: { [key: string]: string }) {
     const obj: { [key: string]: string } = {};
     for (const key in body) {
-      if (body.hasOwnProperty(key)) {
+      if (Object.hasOwn(body, key)) {
         obj[key] = body[key];
       }
     }

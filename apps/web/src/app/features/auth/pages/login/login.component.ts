@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { email, form, FormField, required, submit, minLength, pattern } from '@angular/forms/signals';
+import { email, form, FormField, required, submit, minLength } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
 
@@ -54,7 +54,7 @@ export class LoginComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-  ) {}
+  ) { }
 
   async onSubmit(): Promise<void> {
     const success = await submit(this.loginForm, async () => {

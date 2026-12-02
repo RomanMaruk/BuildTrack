@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { ExpenseUnit } from '@build-track/types';
+import { CurrencyCode, ExpenseUnit } from '@build-track/types';
 import { DashboardService } from './dashboard.service';
 
 describe('DashboardService', () => {
@@ -21,12 +21,18 @@ describe('DashboardService', () => {
         projectId: 'project',
         userId: 'user',
         categoryId: 'category',
+        supplierId: 'supplier',
+        name: 'Expense one',
+        description: '',
         date: new Date('2024-01-15'),
-        currency: 'UAH',
+        currency: CurrencyCode.UAH,
         quantity: 1,
         unit: ExpenseUnit.PC,
+        unitPrice: 100,
         amount: 100,
+        rate: 1,
         amountBase: 100,
+        comment: '',
         createdAt: new Date('2024-01-15'),
         updatedAt: new Date('2024-01-15'),
       },
@@ -35,12 +41,18 @@ describe('DashboardService', () => {
         projectId: 'project',
         userId: 'user',
         categoryId: 'category',
+        supplierId: 'supplier',
+        name: 'Expense two',
+        description: '',
         date: new Date('2025-04-15'),
-        currency: 'UAH',
+        currency: CurrencyCode.UAH,
         quantity: 1,
         unit: ExpenseUnit.PC,
+        unitPrice: 200,
         amount: 200,
+        rate: 1,
         amountBase: 200,
+        comment: '',
         createdAt: new Date('2025-04-15'),
         updatedAt: new Date('2025-04-15'),
       },
