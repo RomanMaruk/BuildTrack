@@ -27,7 +27,6 @@ export class RegisterComponent {
   private readonly authService: AuthService = inject(AuthService);
   private readonly router = inject(Router);
 
-  // readonly registerModel = signal<RegisterModel>({
   readonly registerModel = signal<RegisterModel>({
     firstName: '',
     lastName: '',

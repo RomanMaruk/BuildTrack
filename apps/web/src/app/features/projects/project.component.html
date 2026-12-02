@@ -39,7 +39,9 @@
 </button>
 
 @for (project of userProjects; track project.id) {
-<div class="card mb-3" (click)="selectProject(project)">
+<div class="card mb-3" role="button" tabindex="0" (click)="selectProject(project)"
+  (keydown.enter)="$event.target === $event.currentTarget && selectProject(project)"
+  (keydown.space)="$event.target === $event.currentTarget && selectProject(project); $event.preventDefault()">
   <div class="card-body">
     <h5 class="card-title">{{ project.name }}</h5>
     <p class="card-text">{{ project.address }}</p>
