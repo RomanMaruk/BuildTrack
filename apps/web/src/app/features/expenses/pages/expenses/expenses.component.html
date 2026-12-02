@@ -2,7 +2,8 @@
   <h3 class="header__title">Expenses</h3>
   <button class="btn btn-primary header__button">
     <span class="btn-icon me-2 fs-5">+</span>
-    Add Expense</button>
+    Add Expense
+  </button>
 </div>
 
 <div class="card p-3">
@@ -10,7 +11,7 @@
     <p-inputgroup-addon>
       <i class="pi pi-search"></i>
     </p-inputgroup-addon>
-    <input pInputText type="text" placeholder="Search expenses">
+    <input pInputText type="text" placeholder="Search expenses" />
   </p-input-group>
 
   <div class="d-flex justify-content-between align-items-center gap-2">
@@ -18,16 +19,26 @@
       <p-inputgroup-addon>
         <i class="pi pi-building-columns"></i>
       </p-inputgroup-addon>
-      <p-treeselect [options]="categories()" selectionMode="multiple" optionLabel="name" placeholder="Select a Category"
-        [] class="w-full md:w-56" [showClear]="true"></p-treeselect>
+      <p-treeselect
+        [options]="categories()"
+        selectionMode="multiple"
+        optionLabel="name"
+        placeholder="Select a Category"
+        class="w-full md:w-56"
+        [showClear]="true"
+      ></p-treeselect>
     </p-input-group>
 
     <p-input-group>
       <p-inputgroup-addon>
         <i class="pi pi-calendar"></i>
       </p-inputgroup-addon>
-      <p-datepicker selectionMode="range" [readonlyInput]="true" [dateFormat]="'dd-mm-yy'"
-        placeholder="Select a Date Range"></p-datepicker>
+      <p-datepicker
+        selectionMode="range"
+        [readonlyInput]="true"
+        [dateFormat]="'dd-mm-yy'"
+        placeholder="Select a Date Range"
+      ></p-datepicker>
     </p-input-group>
   </div>
 </div>
