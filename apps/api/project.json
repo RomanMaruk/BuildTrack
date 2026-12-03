@@ -57,6 +57,11 @@
         "development": {
           "buildTarget": "api:build:development"
         },
+        "debug": {
+          "buildTarget": "api:build:development",
+          "inspect": "inspect",
+          "port": 9229
+        },
         "production": {
           "buildTarget": "api:build:production"
         }

@@ -1,4 +1,5 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { isUUID } from 'class-validator';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CurrencyCode } from '@build-track/types';
@@ -16,67 +17,36 @@ export class ExpenseService {
     private readonly categoryService: CategoryService,
     private readonly supplierService: SupplierService,
     private readonly exchangeRateService: ExchangeRateService,
-  ) {}
+  ) { }
 
   async create(projectId: string, createdById: string, dto: CreateExpenseDto) {
     const expenseDate = new Date(dto.date);
+    const { supplierId: supplierInput, ...expenseData } = dto;
+    let supplierId: string | null = null;
 
     await this.categoryService.findOne(dto.categoryId, createdById);
 
-    if (dto.supplierId) {
-      await this.supplierService.findOne(dto.supplierId, projectId);
+    if (supplierInput) {
+      if (isUUID(supplierInput)) {
+        supplierId = (await this.supplierService.findOne(supplierInput, projectId)).id;
+      } else {
+        supplierId = (await this.supplierService.create(projectId, { name: supplierInput })).id;
+      }
     }
 
     const totalOriginal = Number(dto.quantity) * Number(dto.unitPrice);
 
-    let exchangeRate = dto.exchangeRate ?? 1;
-
-    if (!dto.exchangeRate && dto.currency !== CurrencyCode.USD) {
-      try {
-        const exRate = await this.exchangeRateService.findRateForDate(dto.currency as CurrencyCode, expenseDate);
-        exchangeRate = Number(exRate.rate);
-      } catch {
-        exchangeRate = 1;
-      }
-    }
-
-    let totalUsd: number;
-    let totalUah: number;
-
-    if (dto.currency === CurrencyCode.USD) {
-      totalUsd = totalOriginal;
-      try {
-        const usdToUahRate = await this.exchangeRateService.findRateForDate(CurrencyCode.USD, expenseDate);
-        totalUah = totalUsd * Number(usdToUahRate.rate);
-      } catch {
-        totalUah = totalUsd * 40;
-      }
-    } else if (dto.currency === CurrencyCode.UAH) {
-      totalUah = totalOriginal;
-      try {
-        const uahToUsdRate = await this.exchangeRateService.findRateForDate(CurrencyCode.UAH, expenseDate);
-        totalUsd = totalUah * Number(uahToUsdRate.rate);
-      } catch {
-        totalUsd = totalUah / 40;
-      }
-    } else {
-      totalUsd = totalOriginal * exchangeRate;
-      try {
-        const usdToUahRate = await this.exchangeRateService.findRateForDate(CurrencyCode.USD, expenseDate);
-        totalUah = totalUsd * Number(usdToUahRate.rate);
-      } catch {
-        totalUah = totalUsd * 40;
-      }
-    }
+    const { totalUsd, totalUah } = this.getTotalUahUsd(dto.currency, totalOriginal, dto.exchangeRate ?? 0)
 
     return this.expenseRepository.save(
       this.expenseRepository.create({
         projectId,
         createdById,
-        ...dto,
+        ...expenseData,
+        supplierId,
         date: expenseDate,
         currency: dto.currency as CurrencyCode,
-        exchangeRate,
+        exchangeRate: dto.exchangeRate,
         totalOriginal,
         totalUah,
         totalUsd,
@@ -132,62 +102,25 @@ export class ExpenseService {
       throw new ForbiddenException('Cannot change projectId or createdById');
     }
 
-    if (dto.categoryId) {
-      await this.categoryService.findOne(dto.categoryId, expense.createdById);
-    }
+    // if (dto.categoryId) {
+    //   await this.categoryService.findOne(dto.categoryId, expense.createdById);
+    // }
 
-    if (dto.supplierId) {
-      await this.supplierService.findOne(dto.supplierId, projectId);
-    }
+    // if (dto.supplierId) {
+    //   await this.supplierService.findOne(dto.supplierId, projectId);
+    // }
 
     let updateData: any = { ...dto };
 
     if (dto.date || dto.quantity || dto.unitPrice || dto.currency || dto.exchangeRate) {
-      const expenseDate = dto.date ? new Date(dto.date) : expense.date;
       const quantity = dto.quantity ?? expense.quantity;
       const unitPrice = dto.unitPrice ?? expense.unitPrice;
       const currency = (dto.currency as CurrencyCode) ?? expense.currency;
-      let exchangeRate = dto.exchangeRate ?? expense.exchangeRate;
+      const exchangeRate = dto.exchangeRate ?? expense.exchangeRate;
 
       const totalOriginal = Number(quantity) * Number(unitPrice);
 
-      if (!dto.exchangeRate && currency !== CurrencyCode.USD && currency !== expense.currency) {
-        try {
-          const exRate = await this.exchangeRateService.findRateForDate(currency, expenseDate);
-          exchangeRate = Number(exRate.rate);
-        } catch {
-          exchangeRate = 1;
-        }
-      }
-
-      let totalUsd: number;
-      let totalUah: number;
-
-      if (currency === CurrencyCode.USD) {
-        totalUsd = totalOriginal;
-        try {
-          const usdToUahRate = await this.exchangeRateService.findRateForDate(CurrencyCode.USD, expenseDate);
-          totalUah = totalUsd * Number(usdToUahRate.rate);
-        } catch {
-          totalUah = totalUsd * 40;
-        }
-      } else if (currency === CurrencyCode.UAH) {
-        totalUah = totalOriginal;
-        try {
-          const uahToUsdRate = await this.exchangeRateService.findRateForDate(CurrencyCode.UAH, expenseDate);
-          totalUsd = totalUah * Number(uahToUsdRate.rate);
-        } catch {
-          totalUsd = totalUah / 40;
-        }
-      } else {
-        totalUsd = totalOriginal * exchangeRate;
-        try {
-          const usdToUahRate = await this.exchangeRateService.findRateForDate(CurrencyCode.USD, expenseDate);
-          totalUah = totalUsd * Number(usdToUahRate.rate);
-        } catch {
-          totalUah = totalUsd * 40;
-        }
-      }
+      const { totalUsd, totalUah } = this.getTotalUahUsd(currency, totalOriginal, exchangeRate)
 
       updateData = {
         ...updateData,
@@ -206,5 +139,25 @@ export class ExpenseService {
     const expense = await this.findOne(id, projectId);
     await this.expenseRepository.remove(expense);
     return expense;
+  }
+
+  private getTotalUahUsd(currency: CurrencyCode, totalOriginal: number, exchangeRate: number) {
+    let totalUah: number;
+    let totalUsd: number;
+
+    if (currency === CurrencyCode.USD) {
+      totalUsd = totalOriginal;
+      // const usdToUahRate = await this.exchangeRateService.findRateForDate(CurrencyCode.USD, expenseDate);
+      // totalUah = totalUsd * Number(usdToUahRate.rate);
+      totalUah = totalUsd * Number(exchangeRate);
+    } else if (currency === CurrencyCode.UAH) {
+      totalUah = totalOriginal;
+      totalUsd = totalUah / Number(exchangeRate);
+    } else {
+      totalUsd = totalOriginal * exchangeRate;
+      totalUah = totalUsd * Number(exchangeRate);
+    }
+
+    return { totalUah, totalUsd }
   }
 }

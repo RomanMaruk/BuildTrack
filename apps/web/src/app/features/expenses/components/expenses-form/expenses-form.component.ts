@@ -1,7 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { form, FormField, required } from '@angular/forms/signals';
-import { CURRENCY_CODES, CurrencyCode, EXPENSE_UNITS, ExpenseUnit, ICreateExpense } from '@build-track/types';
+import {
+  CURRENCY_CODES,
+  CurrencyCode,
+  EXPENSE_UNITS,
+  ExpenseUnit,
+  ICreateExpense,
+  ISupplierData,
+} from '@build-track/types';
+import { AutoCompleteModule } from '@openng/optimus-ui/autocomplete';
+import type { AutoCompleteCompleteEvent } from '@openng/optimus-ui/types/autocomplete';
 import { DatePickerModule } from '@openng/optimus-ui/datepicker';
 import { InputGroupModule } from '@openng/optimus-ui/inputgroup';
 import { InputGroupAddonModule } from '@openng/optimus-ui/inputgroupaddon';
@@ -10,6 +19,9 @@ import { SelectModule } from '@openng/optimus-ui/select';
 import { TreeSelectModule } from '@openng/optimus-ui/treeselect';
 import { CategoriesTreeSelectComponent } from '../../../../common/components/categories-tree-select/categories-tree-select.component';
 import { CategoriesNodeTreeService } from '../../../categories/services/categories-node-tree.service';
+import { StoreProjectsService } from '../../../projects/services/store-projects.service';
+import { ApiSuppliersService } from '../../../suppliers/services/api-suppliers.service';
+import { ApiExpensesService } from '../../services/api-expenses.service';
 
 const FIELD_IS_REQUIRED = 'Field is required';
 
@@ -23,6 +35,7 @@ const FIELD_IS_REQUIRED = 'Field is required';
     DatePickerModule,
     TreeSelectModule,
     FormsModule,
+    AutoCompleteModule,
     CategoriesTreeSelectComponent,
     FormField,
   ],
@@ -32,11 +45,12 @@ const FIELD_IS_REQUIRED = 'Field is required';
 })
 export class ExpensesFormComponent {
   private categoriesTreeNodes = inject(CategoriesNodeTreeService);
+  private apiExpences = inject(ApiExpensesService);
+  private storeProjects = inject(StoreProjectsService);
+  private apiSuppliers = inject(ApiSuppliersService);
 
   constructor() {
-    effect(() => {
-      console.log(this.formExpense().value(), '!!!!!!!!!!!!!');
-    });
+    this.loadSuppliers();
   }
 
   public currencies = CURRENCY_CODES;
@@ -44,37 +58,67 @@ export class ExpensesFormComponent {
   public units = EXPENSE_UNITS;
 
   public receiptPreview = signal<string | null>(null);
+  public supplierValue: string | ISupplierData | null = '';
+  public supplierSuggestions = signal<ISupplierData[]>([]);
+  public supplierLoadError = signal<string | null>(null);
 
-  public expenseModel = signal<ICreateExpense>({
-    categoryId: '',
-    supplierId: '',
-    name: '',
-    description: '',
-    date: '',
-    quantity: 0,
-    unit: ExpenseUnit.PC,
-    unitPrice: 0,
-    currency: CurrencyCode.UAH,
-    comment: '',
-    amount: 0,
-    rate: 0,
-  });
+  private suppliers = signal<ISupplierData[]>([]);
+
+  public expenseModel = signal<ICreateExpense>(this.initialForm());
 
   public formExpense = form(this.expenseModel, (scheme) => {
     required(scheme.date, { message: FIELD_IS_REQUIRED });
-    required(scheme?.name, { message: FIELD_IS_REQUIRED });
+    required(scheme.name, { message: FIELD_IS_REQUIRED });
     required(scheme.categoryId, { message: FIELD_IS_REQUIRED });
+    required(scheme.quantity, { message: FIELD_IS_REQUIRED });
+    required(scheme.unitPrice, { message: FIELD_IS_REQUIRED });
+    required(scheme.exchangeRate, { message: "Profide Exange Rate" })
   });
 
   public total = computed(() => {
-    const { quantity, unitPrice, currency } = this.formExpense().value();
+    // eslint-disable-next-line prefer-const
+    let { quantity, unitPrice, currency } = this.formExpense().value();
+    quantity = Number.isNaN(quantity) ? 0 : quantity
+    unitPrice = Number.isNaN(unitPrice) ? 0 : unitPrice
     return `${((quantity ?? 0) * (unitPrice ?? 0)).toLocaleString('uk-UA')} ${currency ?? ''}`;
   });
 
   public totalUsd = computed(() => {
-    const { quantity, unitPrice, rate } = this.formExpense().value();
-    return rate ? (((quantity ?? 0) * (unitPrice ?? 0)) / rate).toFixed(2) : '0.00';
+    const { quantity, unitPrice, exchangeRate } = this.formExpense().value();
+    return exchangeRate ? (((quantity ?? 0) * (unitPrice ?? 0)) / exchangeRate).toFixed(2) : '0.00';
   });
+
+  public searchSuppliers(event: AutoCompleteCompleteEvent): void {
+    const query = event.query.trim().toLocaleLowerCase();
+    this.supplierSuggestions.set(
+      this.suppliers().filter((supplier) => supplier.name.toLocaleLowerCase().includes(query)),
+    );
+  }
+
+  public onSupplierChanged(value: string | ISupplierData | null): void {
+    this.supplierValue = value;
+    const supplierId = typeof value === 'string' ? value.trim() : (value?.id ?? '');
+    this.expenseModel.update((expense) => ({ ...expense, supplierId }));
+  }
+
+  private loadSuppliers(): void {
+    const projectId = this.storeProjects.getSelectedProject()?.id;
+    if (!projectId) {
+      this.supplierLoadError.set('Не вибрано проєкт — список постачальників недоступний.');
+      return;
+    }
+
+    this.apiSuppliers.getSuppliersForProject(projectId).subscribe({
+      next: (suppliers) => {
+        this.suppliers.set(suppliers);
+        this.supplierLoadError.set(null);
+      },
+      error: (error) => {
+        this.supplierLoadError.set('Не вдалося завантажити список постачальників.');
+        console.error('Failed to load suppliers', error);
+      },
+    });
+  }
 
   public onReceiptSelected(event: Event) {
     const file = (event.target as HTMLInputElement).files?.[0];
@@ -88,9 +132,48 @@ export class ExpensesFormComponent {
   }
 
   public save() {
-    // if (this.form.valid) {
-    //   this.submitted.emit(this.form.getRawValue());
-    //   console.log('!!!!!!!!!!! SAVE', this.form.getRawValue())
-    // }
+    if (this.formExpense().valid()) {
+      const value = this.formExpense().value()
+      this.apiExpences.createExpense(value).subscribe({
+        next: (res) => {
+          console.log(res, '!!!!!!!!!!!!!!')
+          this.formExpense().reset(this.initialForm())
+          this.supplierValue = '';
+          this.receiptPreview.set(null);
+          console.log(this.formExpense().value())
+          // this.expenseModel.set(this.formExpense().value())
+        },
+        error: (error) => {
+          console.error(error)
+        }
+      })
+    } else {
+      console.error('Invalid Form', this.formExpense().errors())
+      for (const key of Object.keys(this.initialForm()) as (keyof ICreateExpense)[]) {
+        const field = this.formExpense[key]();
+
+        if (field.invalid()) {
+          console.log(key, field.errors());
+        }
+      }
+    }
+
+  }
+
+  private initialForm(): ICreateExpense {
+    return {
+      categoryId: '',
+      supplierId: '',
+      name: '',
+      description: '',
+      date: '',
+      quantity: NaN,
+      unit: ExpenseUnit.PC,
+      unitPrice: NaN,
+      currency: CurrencyCode.UAH,
+      comment: '',
+      amount: 0,
+      exchangeRate: null,
+    }
   }
 }

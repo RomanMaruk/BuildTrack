@@ -2,6 +2,7 @@
 
 <form class="form">
   <div class="row g-3">
+    <!-- Begin: Input group -->
     <div class="col-12 col-md-6">
       <label class="form-label" for="date"
         >Date <span class="text-danger">*</span></label
@@ -17,7 +18,9 @@
         />
       </p-input-group>
     </div>
+    <!-- End: Input group -->
 
+    <!-- Begin: Input group -->
     <div class="col-12 col-md-6">
       <label class="form-label" for="name"
         >Name <span class="text-danger">*</span></label
@@ -69,13 +72,26 @@
       <label class="form-label" for="supplier">Store / Supplier</label>
       <p-input-group>
         <p-inputgroup-addon><i class="pi pi-shop"></i></p-inputgroup-addon>
-        <input
-          pInputText
-          id="supplier"
-          type="text"
-          [formField]="formExpense.supplierId"
+        <p-autocomplete
+          inputId="supplier"
+          [(ngModel)]="supplierValue"
+          [ngModelOptions]="{ standalone: true }"
+          [suggestions]="supplierSuggestions()"
+          optionLabel="name"
+          [forceSelection]="false"
+          [dropdown]="true"
+          [completeOnFocus]="true"
+          [minQueryLength]="0"
+          [showClear]="true"
+          [emptyMessage]="'Постачальника не знайдено — буде створено нового'"
+          placeholder="Введіть або виберіть постачальника"
+          (completeMethod)="searchSuppliers($event)"
+          (ngModelChange)="onSupplierChanged($event)"
         />
       </p-input-group>
+      @if (supplierLoadError(); as error) {
+        <small class="text-danger">{{ error }}</small>
+      }
     </div>
 
     <div class="col-6 col-md-3">
@@ -139,7 +155,7 @@
           pInputText
           id="rate"
           type="number"
-          [formField]="formExpense.rate"
+          [formField]="formExpense.exchangeRate"
         />
         <p-inputgroup-addon class="text-success">Automatic</p-inputgroup-addon>
       </p-input-group>

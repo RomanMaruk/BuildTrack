@@ -12,7 +12,7 @@ export interface ICreateExpense {
   unitPrice: number;
   currency: CurrencyCode;
   amount: number;
-  rate: number;
+  exchangeRate: number | null;
   comment: string;
 }
 

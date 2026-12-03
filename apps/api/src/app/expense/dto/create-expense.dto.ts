@@ -1,3 +1,4 @@
+import { Transform } from 'class-transformer';
 import {
   IsUUID,
   IsNotEmpty,
@@ -7,8 +8,9 @@ import {
   Min,
   IsISO8601,
   IsString,
+  Length,
+  Matches,
   MaxLength,
-  Max,
 } from 'class-validator';
 import { CurrencyCode, ExpenseUnit } from '@build-track/types';
 
@@ -18,7 +20,10 @@ export class CreateExpenseDto {
   categoryId: string;
 
   @IsOptional()
-  @IsUUID()
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  @IsString()
+  @Length(2, 255)
+  @Matches(/\S/)
   supplierId?: string;
 
   @IsString()
@@ -54,7 +59,7 @@ export class CreateExpenseDto {
   @IsOptional()
   @IsNumber()
   @Min(0)
-  exchangeRate?: number;
+  exchangeRate: number;
 
   // @IsOptional()
   // @Max(1500)

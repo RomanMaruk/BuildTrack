@@ -7,7 +7,9 @@
     "format:check": "prettier --check .",
     "lint": "nx run-many -t lint",
     "api": "nx run api:serve",
-    "web": "nx run web:serve -o"
+    "apiDev": "nx run api:serve:debug",
+    "apiDebug": "nx run api:serve:development",
+    "web": "nx run web:serve"
   },
   "private": true,
   "devDependencies": {

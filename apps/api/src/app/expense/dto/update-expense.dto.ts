@@ -5,6 +5,10 @@ import { CreateExpenseDto } from './create-expense.dto';
 export class UpdateExpenseDto extends PartialType(CreateExpenseDto) {
   @IsOptional()
   @IsUUID()
+  supplierId?: string;
+
+  @IsOptional()
+  @IsUUID()
   projectId?: string;
 
   @IsOptional()
