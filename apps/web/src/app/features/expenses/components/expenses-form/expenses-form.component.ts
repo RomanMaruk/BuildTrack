@@ -23,6 +23,7 @@ import { StoreProjectsService } from '../../../projects/services/store-projects.
 import { ApiSuppliersService } from '../../../suppliers/services/api-suppliers.service';
 import { ApiExpensesService } from '../../services/api-expenses.service';
 import { firstValueFrom } from 'rxjs';
+import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 
 const FIELD_IS_REQUIRED = 'Field is required';
 
@@ -54,6 +55,7 @@ export class ExpensesFormComponent {
   private apiExpences = inject(ApiExpensesService);
   private storeProjects = inject(StoreProjectsService);
   private apiSuppliers = inject(ApiSuppliersService);
+  public dialogRef = inject(DynamicDialogRef);
 
   constructor() {
     this.loadSuppliers();
@@ -146,6 +148,7 @@ export class ExpensesFormComponent {
         const res = await firstValueFrom(this.apiExpences.createExpense(form().value()))
         console.log('!!!!!!!!!!!! RESPONSE', res)
         form().reset(this.initialForm())
+        this.dialogRef.close()
         return undefined
       })
 
