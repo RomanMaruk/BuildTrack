@@ -38,7 +38,7 @@ describe('ApiExpensesService', () => {
       unitPrice: 10,
       currency: CurrencyCode.UAH,
       amount: 10,
-      rate: 1,
+      exchangeRate: 1,
       comment: '',
     };
 
