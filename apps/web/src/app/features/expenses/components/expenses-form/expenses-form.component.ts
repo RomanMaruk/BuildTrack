@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { form, FormField, required } from '@angular/forms/signals';
+import { apply, form, FormField, minLength, required, schema, Schema, submit } from '@angular/forms/signals';
 import {
   CURRENCY_CODES,
   CurrencyCode,
@@ -22,8 +22,14 @@ import { CategoriesNodeTreeService } from '../../../categories/services/categori
 import { StoreProjectsService } from '../../../projects/services/store-projects.service';
 import { ApiSuppliersService } from '../../../suppliers/services/api-suppliers.service';
 import { ApiExpensesService } from '../../services/api-expenses.service';
+import { firstValueFrom } from 'rxjs';
 
 const FIELD_IS_REQUIRED = 'Field is required';
+
+const schemaExpences: Schema<string> = schema((path) => {
+  required(path, { message: `Field is required` });
+  minLength(path, 2, { message: `Fiels shoulb be longer as 3 characters` })
+})
 
 @Component({
   selector: 'app-expenses-form',
@@ -67,9 +73,12 @@ export class ExpensesFormComponent {
   public expenseModel = signal<ICreateExpense>(this.initialForm());
 
   public formExpense = form(this.expenseModel, (scheme) => {
+    apply(scheme.name, schemaExpences)
+    apply(scheme.categoryId, schemaExpences);
+
     required(scheme.date, { message: FIELD_IS_REQUIRED });
-    required(scheme.name, { message: FIELD_IS_REQUIRED });
-    required(scheme.categoryId, { message: FIELD_IS_REQUIRED });
+    // required(scheme.name, { message: FIELD_IS_REQUIRED });
+    // required(scheme.categoryId, { message: FIELD_IS_REQUIRED });
     required(scheme.quantity, { message: FIELD_IS_REQUIRED });
     required(scheme.unitPrice, { message: FIELD_IS_REQUIRED });
     required(scheme.exchangeRate, { message: "Profide Exange Rate" })
@@ -133,21 +142,29 @@ export class ExpensesFormComponent {
 
   public save() {
     if (this.formExpense().valid()) {
-      const value = this.formExpense().value()
-      this.apiExpences.createExpense(value).subscribe({
-        next: (res) => {
-          console.log(res, '!!!!!!!!!!!!!!')
-          this.formExpense().reset(this.initialForm())
-          this.supplierValue = '';
-          this.receiptPreview.set(null);
-          console.log(this.formExpense().value())
-          // this.expenseModel.set(this.formExpense().value())
-        },
-        error: (error) => {
-          console.error(error)
-        }
+      submit(this.formExpense, async (form) => {
+        const res = await firstValueFrom(this.apiExpences.createExpense(form().value()))
+        console.log('!!!!!!!!!!!! RESPONSE', res)
+        form().reset(this.initialForm())
+        return undefined
       })
+
+      // const value = this.formExpense().value()
+      // this.apiExpences.createExpense(value).subscribe({
+      //   next: (res) => {
+      //     console.log(res, '!!!!!!!!!!!!!!')
+      //     this.formExpense().reset(this.initialForm())
+      //     this.supplierValue = '';
+      //     this.receiptPreview.set(null);
+      //     console.log(this.formExpense().value())
+      //     // this.expenseModel.set(this.formExpense().value())
+      //   },
+      //   error: (error) => {
+      //     console.error(error)
+      //   }
+      // })
     } else {
+      this.formExpense().markAsTouched();
       console.error('Invalid Form', this.formExpense().errors())
       for (const key of Object.keys(this.initialForm()) as (keyof ICreateExpense)[]) {
         const field = this.formExpense[key]();
@@ -166,7 +183,7 @@ export class ExpensesFormComponent {
       supplierId: '',
       name: '',
       description: '',
-      date: '',
+      date: new Date(),
       quantity: NaN,
       unit: ExpenseUnit.PC,
       unitPrice: NaN,

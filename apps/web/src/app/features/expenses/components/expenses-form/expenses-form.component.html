@@ -1,6 +1,6 @@
 <h3 class="title modal-title mb-3">Add Expense</h3>
 
-<form class="form">
+<form class="form" (submit)="save(); $event.preventDefault()">
   <div class="row g-3">
     <!-- Begin: Input group -->
     <div class="col-12 col-md-6">
@@ -11,12 +11,20 @@
         <p-datepicker
           inputId="date"
           dateFormat="dd.mm.yy"
+          placeholder="Date"
           [formField]="$any(formExpense.date)"
           [showIcon]="true"
           class="w-100"
           styleClass="w-100"
         />
       </p-input-group>
+
+      @if(formExpense.date().touched()) {
+        @for(error of formExpense.date().errors(); track $index) {
+          <small class="text-danger">{{error.message}}</small>
+        }
+      }
+
     </div>
     <!-- End: Input group -->
 
@@ -33,6 +41,11 @@
           [formField]="formExpense.name"
         />
       </p-input-group>
+      @if (formExpense.name().touched()) {
+        @for (error of formExpense.name().errors(); track $index) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      }
     </div>
 
     <div class="col-12 col-md-6">
@@ -44,6 +57,11 @@
         [options]="categories()"
         [formField]="formExpense.categoryId"
       />
+      @if (formExpense.categoryId().touched()) {
+        @for (error of formExpense.categoryId().errors(); track $index) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      }
     </div>
 
     <div class="col-12 col-md-6">
@@ -104,6 +122,11 @@
           [formField]="formExpense.quantity"
         />
       </p-input-group>
+      @if (formExpense.quantity().touched()) {
+        @for (error of formExpense.quantity().errors(); track $index) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      }
     </div>
 
     <div class="col-6 col-md-3">
@@ -130,6 +153,11 @@
           [formField]="formExpense.unitPrice"
         />
       </p-input-group>
+      @if (formExpense.unitPrice().touched()) {
+        @for (error of formExpense.unitPrice().errors(); track $index) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      }
     </div>
 
     <div class="col-6 col-md-3">
@@ -159,6 +187,11 @@
         />
         <p-inputgroup-addon class="text-success">Automatic</p-inputgroup-addon>
       </p-input-group>
+      @if (formExpense.exchangeRate().touched()) {
+        @for (error of formExpense.exchangeRate().errors(); track $index) {
+          <small class="text-danger">{{ error.message }}</small>
+        }
+      }
     </div>
 
     <div class="col-12 col-md-6">
@@ -210,6 +243,6 @@
     class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 mt-4"
   >
     <button type="button" class="btn btn-outline-secondary">Cancel</button>
-    <button type="submit" class="btn btn-primary" (click)="save()">Save</button>
+    <button type="submit" class="btn btn-primary">Save</button>
   </div>
 </form>

@@ -2,8 +2,12 @@ import { Service } from '@angular/core';
 import { IExpenseData } from '@build-track/types';
 
 export interface IDataDashboard {
-  totalExpenses: number;
-  totalToDay: number;
+  totalExpensesUAH: number;
+  totalExpensesUSD: number;
+  totalToDay: {
+    totalUah: number;
+    totalUsd: number;
+  };
   totalThisMonth: number;
   amountBaying: number;
   amountOfMounth: number;
@@ -12,10 +16,13 @@ export interface IDataDashboard {
 @Service()
 export class DashboardService {
   public getDashboardData(expenses: IExpenseData[]): IDataDashboard {
-    const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+    const totalExpensesUAH = expenses.reduce((sum, expense) => sum + +expense.totalUah, 0);
+    const totalExpensesUSD = expenses.reduce((sum, expense) => sum + +expense.totalUsd, 0);
+
     const totalToDay = expenses
       .filter((expense) => new Date(expense.date).toDateString() === new Date().toDateString())
-      .reduce((sum, expense) => sum + expense.amount, 0);
+      .reduce((sum, expense) => ({ totalUah: sum.totalUah + +expense.totalUah, totalUsd: sum.totalUsd + +expense.totalUsd }), { totalUah: 0, totalUsd: 0 });
+
     const totalThisMonth = expenses
       .filter((expense) => {
         const now = new Date();
@@ -31,17 +38,22 @@ export class DashboardService {
     const amountOfMounth =
       firstPurchaseDate && lastPurchaseDate
         ? (lastPurchaseDate.getFullYear() - firstPurchaseDate.getFullYear()) * 12 +
-          lastPurchaseDate.getMonth() -
-          firstPurchaseDate.getMonth()
+        lastPurchaseDate.getMonth() -
+        firstPurchaseDate.getMonth()
         : 0;
 
     // Implement the logic to fetch and return the dashboard data
-    return {
-      totalExpenses,
+
+    const obj = {
+      totalExpensesUAH,
+      totalExpensesUSD,
       totalToDay,
       totalThisMonth,
       amountBaying,
       amountOfMounth,
     };
+
+    console.log(obj)
+    return obj
   }
 }

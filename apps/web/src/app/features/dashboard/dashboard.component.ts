@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,7 @@ import { DashboardService, IDataDashboard } from './services/dashboard.service';
     QuickActionsComponent,
     RecentExpensesComponent,
     ExpenseTrendComponent,
+    DecimalPipe
   ],
   providers: [DashboardService],
   templateUrl: './dashboard.component.html',
@@ -49,8 +50,12 @@ export class DashboardComponent {
         console.error('Error fetching dashboard data:', error);
         return of({
           error: error,
-          totalExpenses: 0,
-          totalToDay: 0,
+          totalExpensesUAH: 0,
+          totalExpensesUSD: 0,
+          totalToDay: {
+            totalUah: 0,
+            totalUsd: 0
+          },
           totalThisMonth: 0,
           amountBaying: 0,
           amountOfMounth: 0,

@@ -20,7 +20,11 @@ export interface IExpenseData extends ICreateExpense {
   id: string;
   projectId: string;
   userId: string;
+  createdById: string;
   amountBase: number;
-  createdAt: Date;
-  updatedAt: Date;
+  totalOriginal: number;
+  totalUah: number;
+  totalUsd: number;
+  createdAt: Date | string;
+  updatedAt: Date | string;
 }

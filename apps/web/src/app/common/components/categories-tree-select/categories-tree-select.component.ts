@@ -16,6 +16,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class CategoriesTreeSelectComponent implements FormValueControl<string | null> {
   readonly value = model<string | null>(null);
+  readonly invalid = input(false);
   readonly options = input.required<TreeNode<ICategoryTree>[]>();
 
   protected readonly node = computed(() => findNodeByKey<ICategoryTree>(this.options(), this.value()));

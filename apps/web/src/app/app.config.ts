@@ -1,4 +1,4 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { appRoutes } from './app.routes';
@@ -7,6 +7,10 @@ import { provideOptimus } from '@openng/optimus-ui/config';
 import Aura from '@openng/optimus-ui-themes/aura';
 import { provideEchartsCore } from 'ngx-echarts';
 import * as echarts from 'echarts';
+import { registerLocaleData } from '@angular/common';
+import localeUk from '@angular/common/locales/uk';
+
+registerLocaleData(localeUk);
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,5 +26,6 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideEchartsCore({ echarts }),
+    { provide: LOCALE_ID, useValue: 'uk' }
   ],
 };

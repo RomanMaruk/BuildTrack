@@ -5,7 +5,7 @@
     <p class="login__subtitle">Увійдіть, щоб продовжити роботу</p>
   </div>
 
-  <form class="login__form">
+  <form class="login__form" (submit)="onSubmit(); $event.preventDefault()">
     @if (errorMessage()) {
       <div class="login__error">{{ errorMessage() }}</div>
     }
@@ -72,8 +72,7 @@
 
     <!-- Submit -->
     <button
-      type="button"
-      (click)="onSubmit()"
+      type="submit"
       pButton
       class="login__submit w-100"
       [disabled]="loginForm().invalid() || loginForm().submitting()"

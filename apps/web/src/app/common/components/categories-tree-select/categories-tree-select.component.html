@@ -8,6 +8,7 @@
   [showClear]="true"
   placeholder="Choose Category"
   containerStyleClass="w-100"
+  [invalid]="invalid()"
   [filter]="true"
   [resetFilterOnHide]="true"
   (input)="onFilterInput($event)"

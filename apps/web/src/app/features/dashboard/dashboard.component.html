@@ -25,15 +25,15 @@
 <section class="dashboard-cards">
   <app-card-amount
     title="Всього витрачено"
-    mainAmount="{{ dashboardData?.totalToDay }} грн"
-    secondaryAmount="101 300 $"
+    mainAmount="{{ dashboardData?.totalExpensesUAH | number:'1.2-2' }} ₴"
+    secondaryAmount="{{ dashboardData?.totalExpensesUSD | number:'1.2-2' }} $"
     icon="pi-dollar"
     variant="blue"
   ></app-card-amount>
   <app-card-amount
     title="За сьогодні"
-    mainAmount="{{ dashboardData?.totalToDay }} грн"
-    secondaryAmount="28 $"
+    mainAmount="{{ dashboardData?.totalToDay?.totalUah | number:'1.2-2'}} ₴"
+    secondaryAmount="{{ dashboardData?.totalToDay?.totalUsd | number:'1.2-2'}} $"
     icon="pi-gift"
     variant="green"
   ></app-card-amount>
