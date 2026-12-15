@@ -1,4 +1,4 @@
-<h3 class="title modal-title mb-3">Add Expense</h3>
+<!-- <h3 class="title modal-title mb-3">Add Expense</h3> -->
 
 <form class="form" (submit)="save(); $event.preventDefault()">
   <div class="row g-3">
@@ -242,7 +242,7 @@
   <div
     class="d-flex flex-column-reverse flex-sm-row justify-content-end gap-2 mt-4"
   >
-    <button type="button" class="btn btn-outline-secondary">Cancel</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="dialogRef.close()">Cancel</button>
     <button type="submit" class="btn btn-primary">Save</button>
   </div>
 </form>

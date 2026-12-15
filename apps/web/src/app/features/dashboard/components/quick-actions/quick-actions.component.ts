@@ -15,6 +15,11 @@ export class QuickActionsComponent {
 
 
   public addExpensess() {
-    this.dialog.open(ExpensesFormComponent, {})
+    this.dialog.open(ExpensesFormComponent, {
+      header: 'Add Expenses',
+      closable: true,
+      closeOnEscape: true,
+      footer: 'Add some expensess'
+    })
   }
 }
